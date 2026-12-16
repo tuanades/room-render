@@ -42,7 +42,7 @@
 | 2 | Floor lamp with uplight shade + reading spot | beside the daybed head, not in front of the glass | shade 1,100 lm (E26), spot 300 lm (E17) | 2700 K |
 | 3 | Desk arm lamp | desk, head about 50 cm above the top | 400 lm, wide shade | 2700–3000 K |
 | 4 | Table lamp (globe or washi) | credenza, door end | 450 lm | 2400–2700 K |
-| 5 | Low uplight / wall washer | floor, high-window wall, middle | 300 lm | 2700 K |
+| 5 | Warm LED strip behind the daybed bolsters, washing the wall up (the daybed fills the floor there) | high-window wall, along the daybed | 300 lm | 2700 K |
 | 6 | Plant uplight | balcony corner behind the chair | 200 lm | 2700 K |
 | 7 | Kitchen strip (existing) above the window | as is | aim for ~1,200 lm; see 2.4 | 3000 K |
 | 8 | Kitchen ceiling (flat's own) | hall ceiling | ~800 lm | as fitted |
@@ -125,12 +125,22 @@ Japanese "first apartment" checklists cover the basics; buy priority items first
 **Moving out after 2.5 years:** standard sizes and known brands resell easily on second-hand marketplaces; keep the fridge and washer manuals and boxes if there's space.
 
 ## 6. Layout v3 (for the next model pass)
-- Daybed 97 × 196 against the high-window wall (x 0–0.97), head at the balcony end; bedside side table between the daybed head and the floor lamp.
-- Round coffee table Ø 60 on the rug, 45 cm off the daybed front.
+- Daybed 97 × 196 against the high-window wall (x 0–0.97), head at the balcony end; a C-shaped side table slides over the daybed head (its base goes under the frame, so it doesn't block the balcony door).
+- Round coffee table Ø 50 under the pendant, 45 cm off the daybed front; Ø 60 would leave only about 30 cm to the desk, which is the walkway to the balcony.
 - Desk 120 × 60 as v2 but 25 cm further from the balcony; chair between desk and wall; big plant in the balcony corner behind the chair.
 - Credenza 120 on the desk wall from the door corner; table lamp on it.
 - Rug 160 × 230 as v2. Curtains wall to wall as v2. No ficus.
 - Lights as section 2.2, each on its `SunTime_Controls` dimmer.
+
+## Built (2026-12-16)
+`build_v3.py` applies this layout and the lamps to Gemini's `room_v2.blend` and saves `room_v3.blend`; `render_v3.py` renders the four modes (Cycles; add `gpu` on Colab). Renders: [renders_v3/](renders_v3/).
+
+| Mode | Render |
+|---|---|
+| A evening at desk | ![](renders_v3/A_evening_from_door.png) ![](renders_v3/A_evening_daybed_to_desk.png) |
+| B cooking | ![](renders_v3/B_cooking_kitchen.png) |
+| C relax | ![](renders_v3/C_relax_from_balcony_corner.png) |
+| D noon, everything on | ![](renders_v3/D_noon_everything_on_from_door.png) |
 
 ## Sources
 - [Architonic: how to calculate the right lighting](https://www.architonic.com/fr/s/how-to-calculate-the-right-lighting-for-each-room/20214526)
