@@ -10,6 +10,7 @@ A small Japanese 1K flat (main room 3.73 × 3.42 m, ceiling 2.50 m) with furnitu
 | `room.blend` | The scene (Blender 5.2). Cycles cheap settings are saved in it; Eevee also works |
 | `render_checks.py` | Sets the time of day and renders the check views: `blender -b room.blend --python render_checks.py -- plan day sun15 night site cycles gpu` |
 | `colab_render.ipynb` | Colab: installs Blender 5.2.6, downloads the sky HDRI, renders on the GPU, shows and zips the images |
+| `PINTEREST.md`, `pin_refs.py` | How to find and download Pinterest reference pictures without logging in (tested), and a helper that saves them to the git-ignored `refs/` |
 | `hdri/` | Filled by the notebook (Poly Haven `kloofendal_48d_partly_cloudy_puresky_2k.exr`, CC0) |
 
 ## Scene layout
