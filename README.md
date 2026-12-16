@@ -1,6 +1,6 @@
 # Room render: 1K flat, Blender 5.2
 
-**Read [DESIGN_BRIEF.md](DESIGN_BRIEF.md) first** for the style, layout rules, furniture and lighting knowledge.
+**Read [DESIGN_BRIEF.md](DESIGN_BRIEF.md) first** for the style, layout rules, furniture and lighting knowledge, then **[PLAN_v3.md](PLAN_v3.md)**: the measured layout problems in v2, the lighting plan with light levels per mode, daybed vs futon, storage, and what to own for 2.5 years.
 
 A small Japanese 1K flat (main room 3.73 × 3.42 m, ceiling 2.50 m) with furniture, lamps, a sun/time rig and nearby buildings for shading. Open [colab_render.ipynb in Colab](https://colab.research.google.com/github/tuanades/room-render/blob/main/colab_render.ipynb), set Runtime → T4 GPU, and Run all.
 
@@ -10,6 +10,7 @@ A small Japanese 1K flat (main room 3.73 × 3.42 m, ceiling 2.50 m) with furnitu
 | `room.blend` | The scene (Blender 5.2). Cycles cheap settings are saved in it; Eevee also works |
 | `render_checks.py` | Sets the time of day and renders the check views: `blender -b room.blend --python render_checks.py -- plan day sun15 night site cycles gpu` |
 | `colab_render.ipynb` | Colab: installs Blender 5.2.6, downloads the sky HDRI, renders on the GPU, shows and zips the images |
+| `tools/lux_estimate.py`, `tools/lux_heatmap.py` | Light levels per zone and floor heatmaps for the scene's lights and the planned lamps (run on the v2 file: `blender -b room_v2.blend --python tools/lux_estimate.py`) |
 | `PINTEREST.md`, `pin_refs.py` | How to find and download Pinterest reference pictures without logging in (tested), and a helper that saves them to the git-ignored `refs/` |
 | `hdri/` | Filled by the notebook (Poly Haven `kloofendal_48d_partly_cloudy_puresky_2k.exr`, CC0) |
 

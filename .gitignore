@@ -3,3 +3,4 @@ renders/
 *.blend1
 __pycache__/
 refs/
+tools/lux_out/
