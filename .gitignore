@@ -1,0 +1,4 @@
+hdri/*.exr
+renders/
+*.blend1
+__pycache__/
