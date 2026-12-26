@@ -4,3 +4,5 @@ renders/
 __pycache__/
 refs/
 tools/lux_out/
+room_v[4-9]*.blend
+renders_v[4-9]*/
