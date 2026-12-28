@@ -21,7 +21,15 @@ def v3shot(cam, fn, res=(960, 720)):
     bpy.ops.render.render(write_still=True); print("rendered", fn, flush=True)
 MODES["M"] = dict(Ceiling_Light=0.06, Desk_Lamp=0, Desk_And_Accent_Lights=0.8, Reading_Spot=0, Kitchen_Light=0, Kitchen_Ceiling=0, Entrance_Light=0)
 MODES["E"] = dict(MODES["A"], Ceiling_Light=0, Kitchen_Light=0)
-SHOTS = [("M", 8.5, "Cam_from_door", "real_size_day.png", "day print"),
+from mathutils import Vector
+def cctv(k, loc, at, lens):   # high corner views
+    c = bpy.data.objects[k]; c.location = loc; c.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lens; c.data.clip_start = .02
+cctv("Cam_corner", (1.02, 2.24, 2.03), (2.42, 4.05, .30), 17)
+cctv("Cam_at_desk", (3.64, 2.27, 2.03), (1.75, 4.05, .30), 19)
+SHOTS = [("M", 8.5, "Cam_corner", "cctv_closet_corner_day.png", "day print"),
+         ("M", 8.5, "Cam_at_desk", "cctv_lamp_corner_day.png", "day print"),
+         ("E", 21, "Cam_at_desk", "cctv_lamp_corner_night.png", "evening print futon"),
+         ("M", 8.5, "Cam_from_door", "real_size_day.png", "day print"),
          ("M", 8.5, "Cam_from_door", "real_size_small_rug.png", "day print smallrug"),
          ("E", 21, "Cam_from_door", "real_size_night_futon.png", "evening print futon")]
 def state(st):
