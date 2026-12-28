@@ -25,11 +25,19 @@ SHOTS = [("M", 8.5, "Cam_from_door", "day_1_now_leaf_curtains.png", "day print")
          ("M", 8.5, "Cam_from_door", "day_2_plain_curtains.png", "day"),
          ("M", 8.5, "Cam_corner", "day_3_low_shelf.png", "day shelf"),
          ("E", 21, "Cam_from_door", "evening_plain_shelf.png", "evening shelf"),
-         ("E", 21, "Cam_at_desk", "evening_sofa_corner.png", "evening shelf")]
+         ("E", 21, "Cam_at_desk", "evening_sofa_corner.png", "evening shelf"),
+         ("M", 8.5, "Cam_from_door", "rug_1_yours_170x240.png", "day print"),
+         ("M", 8.5, "Cam_from_door", "rug_2_bigger_200x300.png", "day print bigrug"),
+         ("M", 8.5, "Cam_from_door", "futon_day.png", "day print"),
+         ("E", 21, "Cam_from_door", "futon_night.png", "evening print futon")]
 def state(st):
     for o in bpy.data.objects:
         n = o.name
         if n.startswith("V7_Shelf_"): o.hide_render = "shelf" not in st
+        elif n.startswith("V7_FutonDay"): o.hide_render = "futon" in st
+        elif n.startswith("V7_FutonNight"): o.hide_render = "futon" not in st
+        elif n == "V7_BigRug": o.hide_render = "bigrug" not in st
+        elif n.startswith("V5_Rug"): o.hide_render = "bigrug" in st
         elif n.startswith("V2_Curtain_Drape"): o.data.materials[0] = bpy.data.materials["V7_Leaf_Print" if "print" in st else "V2_Linen_Drape"]
         elif n.startswith("V2_HighWindow_"): o.hide_render = "evening" not in st
         elif n.startswith("Door_Open_"): o.hide_render = True
